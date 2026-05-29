@@ -30,10 +30,14 @@ way:
 # Make sure you're logged in via Claude Code at least once on this machine.
 claude auth status
 
-# Refresh tokens live in the credentials file. Path differs per OS:
-#   macOS:  ~/Library/Application Support/Claude/claude.json
-#   Linux:  ~/.config/claude/claude.json
-# Look for a JSON field like "refreshToken" or "refresh_token".
+# Refresh tokens live in the Claude Code config file under the
+# "oauth:tokenCache" key. Path differs per OS:
+#   macOS:  ~/Library/Application Support/Claude/config.json
+#   Linux:  ~/.config/claude/config.json
+#
+# Example (extract the refreshToken value):
+#   jq -r '."oauth:tokenCache".refreshToken' \
+#     ~/Library/Application\ Support/Claude/config.json
 ```
 
 > ⚠️ Refresh tokens are **single-use**. Every cron run rotates the token and
