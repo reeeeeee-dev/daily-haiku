@@ -118,5 +118,4 @@ intervention needed.
 
 The OAuth flow used here is **unofficial** — it's the same flow the Claude
 Code CLI uses internally, reverse-engineered from community implementations
-(see commit history for citations). Anthropic may change it at any time. For
-production workloads use `ANTHROPIC_API_KEY` instead.
+(see commit history for citations). Anthropic may change it at any time.
