@@ -1,0 +1,18 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+
+# yarn berry (zero-installs disabled — commit only the lockfile)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*

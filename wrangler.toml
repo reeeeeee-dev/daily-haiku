@@ -1,0 +1,25 @@
+name = "daily-haiku"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cron fires at 12:00 UTC and 13:00 UTC every day.
+# 12:00 UTC = 7am CST (winter / standard time)
+# 13:00 UTC = 7am CDT (summer / daylight saving)
+# The handler in src/index.ts checks the actual Chicago wall-clock hour and
+# only runs the prompt when it equals 7, so exactly one fire per day executes.
+[triggers]
+crons = ["0 12,13 * * *"]
+
+# KV namespace stores the rotating OAuth refresh_token (single-use per refresh).
+# Create with: wrangler kv:namespace create OAUTH_KV
+# Then paste the returned id below.
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[observability]
+enabled = true
+
+# Secrets (set via `wrangler secret put <NAME>`):
+#   CLAUDE_REFRESH_TOKEN  - initial refresh token captured from Claude Code login
